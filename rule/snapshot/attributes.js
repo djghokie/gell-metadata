@@ -1,7 +1,7 @@
 const { describeType } = require('../describe');
 
 exports.__metadata = {
-    name: 'gell.domain.attributes',
+    name: 'gell.metadata.attributes',
     description: 'returns the param types (gell-domain/type/standard) attributes and params declare, with their rules',
     triggers: {
         effect: {
@@ -25,7 +25,7 @@ function listAttributes(deps) {
 exports.effect = async function({ params={}, deps }) {
     const { logger } = deps.resolve('logger');
 
-    logger.info('executing effect (name="gell.domain.attributes")');
+    logger.info('executing effect (name="gell.metadata.attributes")');
 
     return listAttributes(deps);
 }
@@ -33,7 +33,7 @@ exports.effect = async function({ params={}, deps }) {
 exports.api = async function({ params={}, deps }) {
     const { logger } = deps.resolve('logger');
 
-    logger.info('executing api (name="gell.domain.attributes")');
+    logger.info('executing api (name="gell.metadata.attributes")');
 
     return listAttributes(deps);
 }

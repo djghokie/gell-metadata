@@ -3,7 +3,7 @@ const assert = require('assert');
 const { describe } = require('gell-domain/event/compiler');
 
 exports.__metadata = {
-    name: 'gell.domain.snapshot',
+    name: 'gell.metadata.snapshot',
     description: 'returns a registered snapshot by name',
     triggers: {
         effect: {
@@ -21,7 +21,7 @@ exports.__metadata = {
 exports.effect = async function({ params={}, deps }) {
     const { logger, registry } = deps.resolve('logger', 'registry');
 
-    logger.info('executing effect (name="gell.domain.snapshot")');
+    logger.info('executing effect (name="gell.metadata.snapshot")');
 
     const { name } = params;
 

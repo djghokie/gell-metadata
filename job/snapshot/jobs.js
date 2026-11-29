@@ -1,5 +1,5 @@
 exports.__metadata = {
-    name: 'gell.domain.jobs',
+    name: 'gell.metadata.jobs',
     description: 'returns all registered jobs',
     triggers: {
         effect: {
@@ -26,7 +26,7 @@ function listJobs(deps) {
 exports.effect = async function({ params={}, deps }) {
     const { logger } = deps.resolve('logger');
 
-    logger.info('executing effect (name="gell.domain.jobs")');
+    logger.info('executing effect (name="gell.metadata.jobs")');
 
     return listJobs(deps);
 }
@@ -34,7 +34,7 @@ exports.effect = async function({ params={}, deps }) {
 exports.api = async function({ params={}, deps }) {
     const { logger } = deps.resolve('logger');
 
-    logger.info('executing api (name="gell.domain.jobs")');
+    logger.info('executing api (name="gell.metadata.jobs")');
 
     return listJobs(deps);
 }

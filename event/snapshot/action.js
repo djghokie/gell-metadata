@@ -3,7 +3,7 @@ const assert = require('assert');
 const { describe } = require('gell-domain/event/compiler');
 
 exports.__metadata = {
-    name: 'gell.domain.action',
+    name: 'gell.metadata.action',
     description: 'returns a registered action by name',
     triggers: {
         effect: {
@@ -21,7 +21,7 @@ exports.__metadata = {
 exports.effect = async function({ params={}, deps }) {
     const { logger, registry } = deps.resolve('logger', 'registry');
 
-    logger.info('executing effect (name="gell.domain.action")');
+    logger.info('executing effect (name="gell.metadata.action")');
 
     const { name } = params;
 

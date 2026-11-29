@@ -6,7 +6,7 @@ const { validateValue } = require('gell-domain/type/javascript');
 const RESERVED = ['messages', 'items'];
 
 exports.__metadata = {
-    name: 'gell.domain.attribute.validate',
+    name: 'gell.metadata.attribute.validate',
     description: 'validates a value against a param type (gell-domain/type/standard) and rules, as a param declaring them would',
     triggers: {
         effect: {
@@ -61,7 +61,7 @@ function validate(TYPE, value, validate={}) {
 exports.effect = async function({ params={}, deps }) {
     const { logger, TYPES } = deps.resolve('logger', 'TYPES');
 
-    logger.info('executing effect (name="gell.domain.attribute.validate")');
+    logger.info('executing effect (name="gell.metadata.attribute.validate")');
 
     const { name, value, rules } = params;
 

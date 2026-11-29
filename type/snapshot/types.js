@@ -1,5 +1,5 @@
 exports.__metadata = {
-    name: 'gell.domain.types',
+    name: 'gell.metadata.types',
     description: 'returns all registered domain TYPEs with the namespace each is registered with',
     triggers: {
         effect: {
@@ -32,7 +32,7 @@ function listTypes(deps) {
 exports.effect = async function({ params={}, deps }) {
     const { logger } = deps.resolve('logger');
 
-    logger.info('executing effect (name="gell.domain.types")');
+    logger.info('executing effect (name="gell.metadata.types")');
 
     return listTypes(deps);
 }
@@ -40,7 +40,7 @@ exports.effect = async function({ params={}, deps }) {
 exports.api = async function({ params={}, deps }) {
     const { logger } = deps.resolve('logger');
 
-    logger.info('executing api (name="gell.domain.types")');
+    logger.info('executing api (name="gell.metadata.types")');
 
     return listTypes(deps);
 }

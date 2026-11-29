@@ -3,7 +3,7 @@ const assert = require('assert');
 const compiler = require('gell-domain/binding/compiler');
 
 exports.__metadata = {
-    name: 'gell.domain.type',
+    name: 'gell.metadata.type',
     description: 'returns a registered domain TYPE by name',
     triggers: {
         effect: {
@@ -91,7 +91,7 @@ function doDescribe(name, deps) {
     const { logger } = deps.resolve('logger');
     const types = deps.resolveSingle({ name: 'types', optional: true });
 
-    logger.info('executing effect (name="gell.domain.type")');
+    logger.info('executing effect (name="gell.metadata.type")');
 
     const model$ = types && types.snapshotAttribute(name);
 
@@ -106,7 +106,7 @@ exports.effect = async function({ params={}, deps }) {
     const { logger } = deps.resolve('logger');
     const types = deps.resolveSingle({ name: 'types', optional: true });
 
-    logger.info('executing effect (name="gell.domain.type")');
+    logger.info('executing effect (name="gell.metadata.type")');
 
     const { name } = params;
 

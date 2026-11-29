@@ -1,7 +1,7 @@
 const { describe } = require('gell-domain/event/compiler');
 
 exports.__metadata = {
-    name: 'gell.domain.actions',
+    name: 'gell.metadata.actions',
     description: 'returns all registered actions',
     triggers: {
         effect: {
@@ -28,7 +28,7 @@ function listActions(deps) {
 exports.effect = async function({ params={}, deps }) {
     const { logger } = deps.resolve('logger');
 
-    logger.info('executing effect (name="gell.domain.actions")');
+    logger.info('executing effect (name="gell.metadata.actions")');
 
     return listActions(deps);
 }
@@ -36,7 +36,7 @@ exports.effect = async function({ params={}, deps }) {
 exports.api = async function({ params={}, deps }) {
     const { logger } = deps.resolve('logger');
 
-    logger.info('executing api (name="gell.domain.actions")');
+    logger.info('executing api (name="gell.metadata.actions")');
 
     return listActions(deps).map(describe);
 }

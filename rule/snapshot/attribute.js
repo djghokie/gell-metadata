@@ -3,7 +3,7 @@ const assert = require('assert');
 const { describeType } = require('../describe');
 
 exports.__metadata = {
-    name: 'gell.domain.attribute',
+    name: 'gell.metadata.attribute',
     description: 'returns a param type (gell-domain/type/standard) by name, with its rules',
     triggers: {
         effect: {
@@ -18,7 +18,7 @@ exports.__metadata = {
 exports.effect = async function({ params={}, deps }) {
     const { logger, TYPES } = deps.resolve('logger', 'TYPES');
 
-    logger.info('executing effect (name="gell.domain.attribute")');
+    logger.info('executing effect (name="gell.metadata.attribute")');
 
     const { name } = params;
 

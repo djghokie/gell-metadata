@@ -1,7 +1,7 @@
 const assert = require('assert');
 
 exports.__metadata = {
-    name: 'gell.domain.job',
+    name: 'gell.metadata.job',
     description: 'returns a registered job by name',
     triggers: {
         effect: {
@@ -21,7 +21,7 @@ exports.__metadata = {
 exports.effect = async function({ params={}, deps }) {
     const { logger, jobs } = deps.resolve('logger', 'jobs');
 
-    logger.info('executing effect (name="gell.domain.job")');
+    logger.info('executing effect (name="gell.metadata.job")');
 
     const { name } = params;
 
