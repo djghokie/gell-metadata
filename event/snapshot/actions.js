@@ -13,14 +13,11 @@ exports.__metadata = {
     }
 }
 
-/**
- * NOTE: registry.__events is the registry's temporary map of registered modules (see gell-discover registry)
- */
 function listActions(deps) {
-    const { registry } = deps.resolve('registry');
+    const { events } = deps.resolve('events');
 
-    return Object.keys(registry.__events)
-        .map(name => registry.snapshotAttribute(name))
+    return Array.from(events.names())
+        .map(name => events.get(name).__metadata)
         .sort((a, b) => a.name.localeCompare(b.name))
         ;
 }

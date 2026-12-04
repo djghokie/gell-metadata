@@ -1,6 +1,8 @@
 const assert = require('assert');
 const _ = require('lodash');
 
+const { describeDefinition } = require('../describe');
+
 exports.__metadata = {
     name: 'gell.registry.describe',
     description: 'describe a single entry in a registry',
@@ -14,15 +16,11 @@ exports.__metadata = {
     }
 }
 
-/**
- * plain-object metadata of the named entry ({ name, description, parameters }), or undefined when the registry has
- * no entry by that name
- */
-function doDescribe(registry_, name) {
+function doDescribe(registry_, name, describe) {
     assert(registry_, 'registry_ is required');
     assert(name, 'name is required');
 
-    return registry_.describe(name);
+    return describe(registry_.get(name));
 }
 
 exports.effect = async function({ params={}, context={}, deps }) {
@@ -32,9 +30,9 @@ exports.effect = async function({ params={}, context={}, deps }) {
 
     logger.info(`executing effect (name="gell.registry.describe"; entry=${name})`);
 
-    const { registry_ } = context;
+    const { registry_, describe=describeDefinition } = context;
 
-    return doDescribe(registry_, name);
+    return doDescribe(registry_, name, describe);
 }
 
 exports.api = async function({ params={}, deps }) {

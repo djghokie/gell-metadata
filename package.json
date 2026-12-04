@@ -1,6 +1,6 @@
 {
   "name": "gell-metadata",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Metadata snapshots and registries for gell (types, events, rules, jobs)",
   "scripts": {
     "test": "mocha"
@@ -10,6 +10,11 @@
   ],
   "author": "Daniel Gay",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/djghokie/gell-metadata.git"
+  },
+  "homepage": "https://github.com/djghokie/gell-metadata#readme",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },
@@ -20,6 +25,7 @@
   },
   "devDependencies": {
     "gell-dependency": "^1.0.0",
+    "gell-registry": "^0.4.0",
     "mocha": "^8.4.0"
   }
 }

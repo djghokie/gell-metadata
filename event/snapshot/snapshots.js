@@ -13,14 +13,11 @@ exports.__metadata = {
     }
 }
 
-/**
- * NOTE: registry.__snapshots is the registry's temporary map of registered modules (see gell-discover registry)
- */
 function listSnapshots(deps) {
-    const { registry } = deps.resolve('registry');
+    const { snapshots } = deps.resolve('snapshots');
 
-    return Object.keys(registry.__snapshots)
-        .map(name => registry.snapshotAttribute(name))
+    return Array.from(snapshots.names())
+        .map(name => snapshots.get(name).__metadata)
         .sort((a, b) => a.name.localeCompare(b.name))
         ;
 }

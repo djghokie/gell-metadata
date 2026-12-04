@@ -1,6 +1,7 @@
 const State = require('gell-state').default;
 
 const { compile } = require('gell-domain/type/compiler');
+const { Registry } = require('gell-registry');
 
 const createNote = require('./modules/action/create');
 const noteSnapshot = require('./modules/snapshot/note');
@@ -9,10 +10,8 @@ const notesSnapshot = require('./modules/snapshot/notes');
 /**
  * Fixtures for the metadata snapshots: what an application defines in its dependency container
  *
- * NOTE: Types and Registry stand in for gell-discover's (not published): they expose only what the snapshots read
+ * NOTE: Types stands in for gell-discover's (not published): it exposes only what the snapshots read
  *  - Types: TYPE models by name (names, snapshotAttribute) and the namespace each is registered with (namespacedTypes)
- *  - Registry: the event metadata by name (snapshotAttribute), and the modules registered as actions (__events) and
- *    snapshots (__snapshots)
  */
 class Types extends State {
 
@@ -26,24 +25,6 @@ class Types extends State {
 
     names() {
         return this._internal.keys();
-    }
-
-}
-
-class Registry extends State {
-
-    __events = {};
-
-    __snapshots = {};
-
-    register(module) {
-        const { __metadata } = module;
-        const { name } = __metadata;
-
-        this.set(name, __metadata);
-
-        if (module.action) this.__events[name] = module;
-        if (module.api) this.__snapshots[name] = module;
     }
 
 }
@@ -91,25 +72,28 @@ const jobs = {
 };
 
 /**
- * Defines the application's dependencies the snapshots read: types, registry, TYPES (the standard param types) and jobs
+ * Defines the application's dependencies the snapshots read: types, events, snapshots, TYPES (the standard param types) and jobs
  */
 function setup(deps) {
     const types = new Types();
     types.register(note.TYPE, note.model, 'TENANT');
     types.register(tenant.TYPE, tenant.model);
 
-    const registry = new Registry();
-    [createNote, noteSnapshot, notesSnapshot].forEach(module => registry.register(module));
+    const events = new Registry(m => m.__metadata.name);
+    events.register(createNote);
+
+    const snapshots = new Registry(m => m.__metadata.name);
+    [noteSnapshot, notesSnapshot].forEach(module => snapshots.register(module));
 
     deps.define('types', types);
-    deps.define('registry', registry);
+    deps.define('events', events);
+    deps.define('snapshots', snapshots);
     deps.define('TYPES', compile());
     deps.define('jobs', jobs);
 }
 
 module.exports = {
     Types,
-    Registry,
     note,
     tenant,
     jobs,

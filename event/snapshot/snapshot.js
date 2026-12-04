@@ -15,11 +15,8 @@ exports.__metadata = {
     }
 }
 
-/**
- * NOTE: registry.__snapshots is the registry's temporary map of registered modules (see gell-discover registry)
- */
 exports.effect = async function({ params={}, deps }) {
-    const { logger, registry } = deps.resolve('logger', 'registry');
+    const { logger, snapshots } = deps.resolve('logger', 'snapshots');
 
     logger.info('executing effect (name="gell.metadata.snapshot")');
 
@@ -27,9 +24,11 @@ exports.effect = async function({ params={}, deps }) {
 
     assert(name, 'name is required');
 
-    if (!registry.__snapshots[name]) return;
+    const module = snapshots.get(name);
 
-    return registry.snapshotAttribute(name);
+    if (!module) return;
+
+    return module.__metadata;
 }
 
 /**

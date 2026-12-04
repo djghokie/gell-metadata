@@ -15,11 +15,8 @@ exports.__metadata = {
     }
 }
 
-/**
- * NOTE: registry.__events is the registry's temporary map of registered modules (see gell-discover registry)
- */
 exports.effect = async function({ params={}, deps }) {
-    const { logger, registry } = deps.resolve('logger', 'registry');
+    const { logger, events } = deps.resolve('logger', 'events');
 
     logger.info('executing effect (name="gell.metadata.action")');
 
@@ -27,9 +24,11 @@ exports.effect = async function({ params={}, deps }) {
 
     assert(name, 'name is required');
 
-    if (!registry.__events[name]) return;
+    const module = events.get(name);
 
-    return registry.snapshotAttribute(name);
+    if (!module) return;
+
+    return module.__metadata;
 }
 
 /**

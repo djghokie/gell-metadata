@@ -1,6 +1,8 @@
 const assert = require('assert');
 
-const { Registry } = require('../../registry');
+const { Registry } = require('gell-registry');
+
+const { describeEvent } = require('../../describe');
 
 const describeSnapshot = require('../../snapshot/describe');
 
@@ -8,7 +10,7 @@ describe('gell.registry.describe', function() {
     let registry_;
 
     beforeEach(function() {
-        registry_ = new Registry('query');
+        registry_ = new Registry();
         registry_.register({
             name: 'unittest.one',
             description: 'the one',
@@ -37,5 +39,16 @@ describe('gell.registry.describe', function() {
     it('requires a registry and a name', async function() {
         await assert.rejects(describeSnapshot.effect({ params: { name: 'unittest.one' }, deps: this.deps }), /registry_ is required/);
         await assert.rejects(describeSnapshot.effect({ params: {}, context: { registry_ }, deps: this.deps }), /name is required/);
+    })
+
+    it('describes the entry with the context describe function', async function() {
+        const events_ = new Registry(m => m.__metadata.name);
+        const event = { __metadata: { name: 'unittest.event', triggers: { action: {} } }, action() {} };
+
+        events_.register(event);
+
+        const entry$ = await describeSnapshot.effect({ params: { name: 'unittest.event' }, context: { registry_: events_, describe: describeEvent }, deps: this.deps });
+
+        assert.deepStrictEqual(entry$, describeEvent(event));
     })
 })
